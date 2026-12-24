@@ -132,13 +132,13 @@ class BSAI_SubtitleConfig:
     RETURN_TYPES = ("SUBTITLE_CONFIG",)
     RETURN_NAMES = ("subtitle_config",)
     FUNCTION = "configure"
-    DESCRIPTION = "Configure subtitle styling: font from C:\\Windows\\Fonts, color, size, position for narration and dialogue."
+    DESCRIPTION = "Configure subtitle styling: font from the system font directory, color, size, position for narration and dialogue."
 
     @classmethod
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "font_name": (_AVAILABLE_FONTS, {"default": _DEFAULT_FONT, "tooltip": "Font file from C:\\Windows\\Fonts"}),
+                "font_name": (_AVAILABLE_FONTS, {"default": _DEFAULT_FONT, "tooltip": "Font file from the system font directory"}),
                 "font_size": ("INT", {"default": 36, "min": 8, "max": 200, "step": 1, "tooltip": "Font size in pixels"}),
                 "narration_color": ("STRING", {"default": "#FFFFFF", "tooltip": "Narration subtitle color (hex, e.g. #FFFFFF for white)"}),
                 "dialogue_color": ("STRING", {"default": "#FFEE88", "tooltip": "Dialogue subtitle color (hex, e.g. #FFEE88 for yellow)"}),
